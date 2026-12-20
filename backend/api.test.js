@@ -33,7 +33,14 @@ test('Task API with real MongoDB', async t => {
   await t.test('reject invalid or missing input', async () => {
     for (const body of [{}, { title: 'A' }, { dueDate: data.dueDate }, { ...data, title: ' ' },
       { ...data, status: 'Done' }, { ...data, priority: 'Urgent' }, { ...data, title: 1 },
-      { ...data, dueDate: '2027-02-30' }]) await request('POST', 'tasks', 400, body)
+      { ...data, dueDate: '0000-01-01' }, { ...data, dueDate: '2027-02-30' }]) {
+      await request('POST', 'tasks', 400, body)
+    }
+    const unsupported = await fetch('http://127.0.0.1:' + server.address().port + '/api/tasks', {
+      method: 'POST', headers: { 'Content-Type': 'application/json; charset=iso-8859-1' },
+      body: JSON.stringify(data)
+    })
+    assert.equal(unsupported.status, 415)
     await request('GET', 'tasks/bad', 400)
     assert.equal(await Task.countDocuments(), 0)
   })

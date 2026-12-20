@@ -2,7 +2,8 @@ import mongoose from 'mongoose'
 
 // Keep calendar dates independent of the browser's time zone.
 function validDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  // HTML date inputs accept only positive years.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false
   const date = new Date(value)
   return !isNaN(date) && date.toISOString().startsWith(value)
 }

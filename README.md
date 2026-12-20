@@ -56,7 +56,16 @@ New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\TaskFlowData"
 
 Never commit or share `.env`. Only values prefixed with `VITE_` should be considered public browser configuration. Keep credentials out of them. If changing the API port, update both `PORT` and `VITE_API_URL` (include `/api`). Set `CLIENT_ORIGIN` to the exact browser origin, without a trailing slash. Vite expects port 5173 to be free.
 
-## Architecture and stack
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, Vite 7, Axios, Lucide React and responsive CSS |
+| Backend | Node.js, Express 5, CORS and dotenv |
+| Persistence | MongoDB and Mongoose 8 |
+| Development and testing | npm workspaces, concurrently and the Node.js test runner |
+
+## Architecture
 
 React components use local state and standard CSS. Vite handles development and builds. Axios sends JSON over HTTP to Node.js and Express 5. Express applies CORS and parses JSON, then routes requests to controllers. Mongoose validates documents and persists them in MongoDB.
 
@@ -117,7 +126,7 @@ Example request body for POST /tasks
 
 Title is required after trimming and limited to 120 characters. Due date is a required calendar date in YYYY-MM-DD format. Description defaults to an empty string and allows 2,000 characters. Priority accepts Low, Medium (default) or High. Status accepts Pending (default), In Progress or Completed. PATCH accepts one or more of these fields, for example `{"status":"Completed"}`. Responses also include `_id`, `createdAt` and `updatedAt`.
 
-Errors return a JSON `message`. Invalid fields, JSON or IDs return 400. Missing tasks and unknown routes return 404. Oversized bodies return 413. Unexpected failures return 500.
+Errors return a JSON `message`. Invalid fields, JSON or IDs return 400. Missing tasks and unknown routes return 404. Oversized bodies return 413. Unsupported request encodings return 415. Unexpected failures return 500.
 
 ## Testing and results
 
@@ -134,15 +143,18 @@ The Node test runner starts Express on an ephemeral port. It uses a unique taskf
 | --- | --- |
 | Node 22.19.0, MongoDB 8.2 integration | Passed on port 27118. Node reported 4 passes including the parent test and 3 subtests, 0 failures. |
 | Health and persistence | Verified connected state, creation, list, single read, update, deletion, database counts and missing record response. |
-| Validation | Rejected missing fields, whitespace title, numeric title, invalid priority/status, impossible date, malformed ID and invalid update. |
+| Validation | Rejected missing fields, whitespace title, numeric title, invalid priority/status, impossible dates, year zero, malformed ID, unsupported JSON charset and invalid update. |
 | Vite production build | Passed, 1,639 modules transformed. |
 | One-time headless Chrome walkthrough | Created five temporary tasks, reloaded, combined search and filters, cleared filters, submitted an edit and confirmed deletions. Verified the empty list through the API. |
+| Final Chrome integration review | Passed creation, whitespace validation, persistence after reload, combined filters, status update verified through the API, canceling deletion and confirmed deletion verified by HTTP 404. No horizontal overflow at 390 px. |
 
-Initial connections to a sandboxed server on port 27117 timed out. The successful run used the separate Windows MongoDB process on 27118. The Chrome walkthrough was a one-time check. Only backend tests are included in npm test.
+The browser checks were run separately against the local application. Only backend tests are included in `npm test`. To repeat the browser review, create a high-priority pending task, reload, search for its title and filter by High and Completed. Clear filters, edit the task to Completed, then cancel deletion once before confirming it. Refresh and check that the task stays deleted.
 
 ## Screenshots
 
 [Desktop dashboard](screenshots/dashboard.png) · [Mobile dashboard at 390 px](screenshots/mobile.png)
+
+<img src="screenshots/mobile.png" alt="TaskFlow mobile dashboard with filters and task cards" width="320">
 
 The screenshots show temporary tasks entered through the form. New databases start empty.
 

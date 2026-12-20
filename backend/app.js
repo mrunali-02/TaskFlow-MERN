@@ -19,6 +19,7 @@ app.use((error, req, res, next) => {
     return res.status(400).json({ message })
   }
   if (error.status === 413) return res.status(413).json({ message: 'Request too large.' })
+  if (error.status === 415) return res.status(415).json({ message: 'Unsupported request encoding.' })
   if (error.status === 400) return res.status(400).json({ message: 'Invalid JSON.' })
   console.error('Request failed:', error.name)
   res.status(500).json({ message: 'Server error. Please try again.' })
