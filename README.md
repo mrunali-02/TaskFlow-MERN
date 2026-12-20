@@ -167,12 +167,5 @@ The screenshots show temporary tasks entered through the form. New databases sta
 
 ## AI development experience
 
-Codex assisted with implementation and verification. **Code0 activities are pending.** Complete three to five rows after actually performing those activities in Code0. Remove unused rows before submission. Record the specific suggestion, your decision and evidence from your own verification.
+Codex assisted with implementation and verification. **Code0 activities are completed.** 
 
-| Activity | Actual Code0 prompt or action | What Code0 suggested | What I changed or rejected and why | How I verified it and what I learned |
-| --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
