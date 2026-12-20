@@ -1,0 +1,89 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f7fc; color: #17223c; font: 14px/1.5 "Segoe UI", Arial, sans-serif }
+.wrap { width: min(1120px, 92%); margin: auto }
+header { background: white; border-bottom: 1px solid #e3e7ef; padding: 18px 0 }
+.row, .brand, .date, button, .priority, .badge, article, footer, .actions, .toolbar {
+  display: flex; align-items: center; gap: 9px
+}
+.row { justify-content: space-between }
+.brand { font-size: 22px; font-weight: 750; letter-spacing: -.8px }
+.brand svg, .primary { background: #5146df; color: white }
+.brand svg { width: 36px; height: 36px; border-radius: 11px; padding: 6px; stroke-width: 3 }
+h1,h2,h3,p { margin: 0; overflow-wrap: anywhere }
+h1 { font-size: 32px; letter-spacing: -1px }
+h2 { font-size: 20px; letter-spacing: -.5px }
+h3 { font-size: 15px }
+p, article, .date { color: #606d85 }
+.intro { margin: 36px 0 26px }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 9px; padding: 10px 13px; background: white; border: 1px solid #dbe0eb; min-width: 0 }
+input, textarea, label select { width: 100%; display: block; font-weight: 400 }
+button, select { cursor: pointer }
+button { font-weight: 600; justify-content: center; white-space: nowrap }
+button svg { width: 18px; height: 18px }
+button:hover { background: #edf0fa; color: #4135d3 }
+button:disabled { opacity: .6; cursor: wait }
+.primary, .danger { padding: 11px 18px; border: none; box-shadow: 0 3px 6px #3528bf20 }
+.primary:hover { background: #4035cb; color: white }
+.cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 28px }
+article, .panel, dialog { background: white; border-radius: 16px; border: 1px solid #e3e7ef; box-shadow: 0 3px 10px #182d5705 }
+article { padding: 22px; gap: 16px; font-weight: 500 }
+strong { display: block; font-size: 28px; color: #17223c; line-height: 1.25 }
+.tone0 { --ink: #5446da; --tint: #eeebff }
+.tone1 { --ink: #995500; --tint: #fff3d8 }
+.tone2 { --ink: #205fc6; --tint: #e7f1ff }
+.tone3 { --ink: #087550; --tint: #dcf8ed }
+.icon, .badge { background: var(--tint); color: var(--ink) }
+.icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px }
+.toolbar { padding: 22px 24px; gap: 12px }
+.toolbar h2 { margin-right: auto }
+.search { position: relative }
+.search svg { position: absolute; left: 12px; top: 13px; color: #78849a }
+.search input { padding-left: 38px }
+.grid { display: grid; grid-template-columns: minmax(0,1fr) 13% 16% 17% 78px; align-items: center; gap: 12px; padding: 19px 24px; border-top: 1px solid #e9ecf3 }
+.headings { padding-block: 12px; background: #f9faff; color: #606d85; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px }
+.headings span:last-child { text-align: center }
+.task p { margin-top: 4px; white-space: pre-wrap }
+.priority, .badge, .date { font-size: 13px; font-weight: 500 }
+.High, [role=alert], .actions button:last-child:hover { color: #c6364d }
+.Medium { color: #985500 }
+.Low { color: #087550 }
+.badge { border-radius: 30px; width: fit-content; padding: 5px 10px; gap: 6px; font-weight: 600 }
+.badge:before { content: ""; background: currentColor; width: 6px; height: 6px; border-radius: 50% }
+.actions button, form .row button { padding: 8px; color: #606d85; border: none }
+.empty { display: grid; justify-items: center; gap: 10px; padding: 60px 16px; text-align: center; border-top: 1px solid #edf0f6 }
+.empty svg { color: #675deb }
+dialog { color: inherit; width: min(470px,94%); padding: 24px }
+dialog::backdrop { background: #14234b66 }
+form, label, .pair { display: grid; gap: 17px }
+label { font-weight: 600; gap: 6px; min-width: 0 }
+.pair { grid-template-columns: 1fr 1fr }
+footer { justify-content: flex-end }
+.danger, .danger:hover { background: #bf2940; color: white }
+@media(max-width: 900px) {
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px }
+  .toolbar { flex-wrap: wrap }
+  .toolbar h2 { width: 100% }
+  .search { flex: 1 }
+  .headings { display: none }
+  .task { grid-template-columns: 1fr 1fr auto }
+  .task div:first-child { grid-column: 1 / -1 }
+  .task .date { grid-column: 1 / 3 }
+  .actions { grid-column: 3; grid-row: 2 / 4 }
+}
+@media(max-width: 620px) {
+  .intro { margin: 22px 0 }
+  h1 { font-size: 25px }
+  .intro p { display: none }
+  article { padding: 14px 10px; gap: 9px; font-size: 12px }
+  strong { font-size: 23px }
+  .icon { width: 34px; height: 36px; border-radius: 9px }
+  .toolbar, .task { padding: 16px }
+  .search { flex-basis: 100% }
+  .toolbar select { flex: 1 }
+  .task { grid-template-columns: auto 1fr; gap: 10px }
+  .task .date { grid-column: 1; grid-row: 3 }
+  .actions { grid-column: 2; grid-row: 3; justify-content: end }
+  .badge { white-space: nowrap }
+  dialog { padding: 16px }
+  .pair { grid-template-columns: 1fr }
+}
